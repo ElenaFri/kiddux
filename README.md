@@ -168,9 +168,9 @@ installé.
   Le hook `0560-grub-quiet-boot` passe `quiet_boot` à 1 dans `/etc/grub.d/10_linux`
   pour supprimer les messages « Loading Linux… » qui, sinon, feraient clignoter
   l'écran texte Debian entre le menu GRUB et Plymouth. `GRUB_BACKGROUND`
-  (aplat aubergine `background.png`) remplace le fond de terminal bleu que
-  `05_debian_theme` hérite de desktop-base, visible lui aussi un instant au
-  chargement du noyau.
+  (le splash `splash.png` lui-même) sert de fond à la fenêtre terminal du GRUB
+  installé — à l'effacement de celle-ci (lancement de l'entrée), le splash est
+  redessiné au pixel près.
 - Démarrage sans clignotement ni écran noir : `GRUB_GFXPAYLOAD_LINUX=keep`
   (installé) et `gfxpayload=keep` conservé dans le `config.cfg` du live — ce
   réglage transmet le framebuffer graphique de GRUB au noyau ; sans lui, GRUB
@@ -182,10 +182,13 @@ installé.
   — ne PAS les forcer tous : leur chargement en série provoquait 3-4 s d'écran
   noir. Le pilote reprend le framebuffer de GRUB sans l'effacer (fastboot),
   l'enchaînement menu → Plymouth est continu.
-- Fenêtre terminal GRUB peinte en aubergine (`terminal-box: "terminal_box_*.png"`,
-  9 tuiles dans chaque thème) : GRUB efface cette fenêtre 70 % x 70 % centrée
-  au lancement de l'entrée — en NOIR par défaut, d'où un rectangle noir sur le
-  splash pendant le chargement du noyau ; elle est désormais invisible.
+- Fenêtre terminal GRUB étendue à l'écran entier (`terminal-left/top/width/`
+  `height` dans chaque thème) avec le splash pour fond (`background_image`
+  posé par le hook 0525 sur le live, `GRUB_BACKGROUND` sur l'installé) :
+  GRUB efface cette fenêtre au lancement de l'entrée — en noir par défaut
+  (rectangle noir 70 % x 70 % sur le splash pendant le chargement du noyau) —
+  elle redessine désormais le splash au pixel près : logo conservé, rien de
+  superposé.
 - Icône « Installer Kiddux » : posée dans `~/Bureau` par
   `usr/bin/add-calamares-desktop-icon`, qui **remplace** le script de
   `calamares-settings-debian`. L'original déclarait le lanceur « de confiance »
