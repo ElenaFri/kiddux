@@ -182,6 +182,10 @@ installé.
   — ne PAS les forcer tous : leur chargement en série provoquait 3-4 s d'écran
   noir. Le pilote reprend le framebuffer de GRUB sans l'effacer (fastboot),
   l'enchaînement menu → Plymouth est continu.
+- Fenêtre terminal GRUB peinte en aubergine (`terminal-box: "terminal_box_*.png"`,
+  9 tuiles dans chaque thème) : GRUB efface cette fenêtre 70 % x 70 % centrée
+  au lancement de l'entrée — en NOIR par défaut, d'où un rectangle noir sur le
+  splash pendant le chargement du noyau ; elle est désormais invisible.
 - Icône « Installer Kiddux » : posée dans `~/Bureau` par
   `usr/bin/add-calamares-desktop-icon`, qui **remplace** le script de
   `calamares-settings-debian`. L'original déclarait le lanceur « de confiance »

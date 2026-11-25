@@ -35,6 +35,12 @@ message-color: "#f2e8d6"
 message-bg-color: "#2d1535"
 terminal-font: "Unifont Regular 16"
 
+# Fenêtre « terminal » de GRUB (70 % x 70 %, centrée) : au lancement de
+# l'entrée, GRUB l'efface — en NOIR par défaut (grub_cls) — d'où un rectangle
+# noir sur le splash pendant le chargement du noyau. On la peint en aubergine
+# (terminal_box_*.png : 9 tuiles opaques) : elle devient invisible sur le fond.
+terminal-box: "terminal_box_*.png"
+
 # -- Aide de navigation (discrète, en bas) ----------------------------------
 # @KEYMAP_SHORT@ est remplacé par GRUB au démarrage par un rappel des touches.
 + label {
