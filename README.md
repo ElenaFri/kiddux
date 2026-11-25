@@ -176,11 +176,12 @@ installé.
   réglage transmet le framebuffer graphique de GRUB au noyau ; sans lui, GRUB
   repasse le firmware en mode TEXTE au chargement du noyau : rectangle noir
   couvrant le milieu de l'écran juste après le compte à rebours du menu.
-  `etc/initramfs-tools/modules` charge en outre le pilote d'affichage
-  (DRM/KMS) dès l'initramfs — `bochs`/`virtio-gpu`/`qxl`/`vmwgfx` pour les VM,
-  `i915`/`amdgpu`/`radeon`/`nouveau` pour le matériel réel (seul celui du GPU
-  présent se charge) : le vrai pilote prend la main directement sur ce
-  framebuffer, l'enchaînement GRUB → Plymouth est sans rupture.
+  `etc/initramfs-tools/modules` force en outre le chargement immédiat des
+  pilotes d'affichage de VM (`bochs`/`virtio-gpu`/`qxl`/`vmwgfx`, minuscules) ;
+  sur matériel réel, udev charge le bon pilote (i915/amdgpu…) dès l'initramfs
+  — ne PAS les forcer tous : leur chargement en série provoquait 3-4 s d'écran
+  noir. Le pilote reprend le framebuffer de GRUB sans l'effacer (fastboot),
+  l'enchaînement menu → Plymouth est continu.
 - Icône « Installer Kiddux » : posée dans `~/Bureau` par
   `usr/bin/add-calamares-desktop-icon`, qui **remplace** le script de
   `calamares-settings-debian`. L'original déclarait le lanceur « de confiance »

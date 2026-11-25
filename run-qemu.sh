@@ -55,7 +55,12 @@ for arg in "$@"; do
 done
 
 # Options communes : mémoire, cœurs (KVM si disponible).
-set -- -m 2048 -smp 2
+# Écran virtuel fixé à 1920x1200 via EDID : firmware, GRUB et noyau utilisent
+# alors LA MÊME résolution, comme sur un vrai PC (l'écran impose son mode natif).
+# Sans ça, bochs démarre en 1280x800, GRUB passe en 1920x1200, puis le noyau
+# rebascule — chaque changement de mode efface l'écran (flash noir).
+set -- -m 2048 -smp 2 \
+       -vga none -device VGA,edid=on,xres=1920,yres=1200
 if [ "$NO_KVM" -eq 0 ]; then
     if [ -w /dev/kvm ]; then
         set -- "$@" -enable-kvm
